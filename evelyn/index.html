@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es" data-local><head><meta charset="utf-8">
+<title>Repertorio Evelyn</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono-180.png"><meta name="theme-color" content="#111312"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Evelyn">
+<style>
+:root{color-scheme:dark;--bg:#111312;--row:#1b1e1d;--line:#303533;--ink:#f6f6f2;--dim:#a9b0ad;--pre:#ffe27a;--red:#ff5a4f;--mio:#7fd6ff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a.b{min-height:44px;border:1px solid var(--line);background:var(--row);border-radius:10px;padding:0 14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.y{background:var(--pre)!important;color:#171300!important;border-color:var(--pre)!important;font-weight:700}
+:focus-visible{outline:3px solid var(--mio);outline-offset:2px}
+svg{width:20px;height:20px;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#lista{max-width:1180px;margin:auto;padding:0 12px 120px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{font-size:28px;line-height:1.05;margin:0}.top p{margin:2px 0 0;color:var(--dim);font-size:15px}.top>div:first-child{flex:1 1 260px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.seg [aria-pressed=true]{background:var(--ink);color:#111;font-weight:700}
+h2{font-size:20px;margin:26px 4px 8px}
+.l{min-height:60px}
+.r{display:grid;grid-template-columns:24px 26px minmax(0,1fr) 150px 92px 104px 36px;align-items:center;gap:8px;background:var(--row);border-radius:12px;margin:6px 0;padding:7px 8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.r .g{color:var(--dim);display:grid;place-items:center;height:44px;cursor:grab;touch-action:none}
+.r .n{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.r .t{font-weight:700;font-size:19px;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-align:left;cursor:pointer}
+.r .t small{display:none;font-weight:400;font-size:14px;color:var(--dim)}
+.r .p{background:var(--pre);color:#171300;font-weight:800;font-size:21px;border-radius:8px;text-align:center;padding:7px 0}
+.r .p.no{background:none;color:var(--dim)}
+.r .c{color:var(--dim)}.r.mio .c,.r.mio small b{color:var(--mio);font-weight:700}.r .k{font-weight:600}.r .k small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.v{display:flex;gap:4px;flex-direction:column}.bar .v{flex-direction:row}.v a{padding:0 11px;background:#d3261b;border-color:#d3261b;color:#fff;font-weight:700}
+.r .ac{padding:0 8px}.r .e{width:36px;padding:0;border:0;background:none;color:var(--dim)}
+.ghost{opacity:.25}.sortable-drag,.sortable-fallback{opacity:1!important;box-shadow:0 12px 34px #000;outline:2px solid var(--pre)}
+#vacio{padding:60px 10px;color:var(--dim);text-align:center}
+@media(max-width:700px){.r{grid-template-columns:24px minmax(0,1fr) 84px 36px;gap:6px 8px}.r .n,.r .c,.r .k{display:none}.r .t small{display:block}}
+</style>
+<main id="lista">
+ <div class="top"><div><h1 id="tit">Repertorio Evelyn</h1><p id="nota"></p></div>
+  <div class="seg"><button id="todas" aria-pressed="true">Todas</button><button id="mias" aria-pressed="false">Las mías</button></div>
+  <button id="mas">Añadir canción</button><button id="copia" hidden>Copia</button></div>
+ <div id="vacio">Cargando tu repertorio…</div>
+ <div id="cont" hidden><section class="l" id="main" aria-label="Canciones del show"></section><h2>Extras</h2><section class="l" id="extra" aria-label="Extras"></section></div>
+</main>
+<style>
+#hoja{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.bar .q{flex:1 1 130px;font-weight:700;font-size:21px;line-height:1.1}.bar .q small{display:block;font-weight:400;font-size:15px;color:var(--dim);margin-top:2px}
+.bar .p{background:var(--pre);color:#171300;font-weight:800;font-size:24px;border-radius:8px;padding:5px 12px}
+#papel{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 45vh}
+#papel .h{overflow:hidden;margin:0 auto}#papel .h.s{margin-top:var(--sep,40px)}#papel img{display:block;max-width:none;filter:invert(1)}
+#papel pre{margin:0;font:var(--fs,20px)/1.4 Menlo,Consolas,monospace;white-space:pre}#papel pre b{color:var(--pre)}
+.claro #papel{background:#fff;color:#111}.claro #papel img{filter:none}.claro #papel pre b{color:#0a4fb0}
+#mov i{flex:1}#mov button{padding:0 13px}#play{background:#2fc463;border-color:#2fc463;color:#04210f;font-weight:800;min-width:104px;font-size:19px}#play[aria-pressed=true]{background:#0c3a1f;color:#7df0a5}
+.vel{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}.vel button{border:0;border-radius:0;width:50px;font-size:26px;font-weight:700;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.vel output{width:68px;text-align:center;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+#falta{max-width:560px;margin:8vh auto;text-align:center;display:grid;gap:12px}#falta p{color:var(--dim);margin:0 0 6px}#falta>*{min-height:56px}#falta p{min-height:0}
+</style>
+<div id="hoja" hidden role="dialog" aria-label="Letra">
+ <div class="bar"><button id="volver">Lista</button><div class="q" id="hq"></div>
+  <button id="ant" aria-label="Canción anterior"><svg viewBox="0 0 24 24"><path d="M16 4 8 12l8 8 2-2-6-6 6-6z"/></svg></button><button id="sig" class="y" aria-label="Canción siguiente" style="padding:0 24px"><svg viewBox="0 0 24 24"><path d="m8 4 8 8-8 8-2-2 6-6-6-6z"/></svg></button></div>
+ <div class="bar" id="mov"><button id="play" aria-pressed="false">Play</button>
+  <div class="vel" role="group" aria-label="Velocidad del texto"><button id="lento" aria-label="Más lento">−</button><output id="vx">1x</output><button id="rapido" aria-label="Más rápido">+</button></div><i></i>
+  <button id="men" aria-label="Letra más pequeña">A−</button><button id="may" aria-label="Letra más grande">A+</button><button id="inv">Fondo</button><button id="cam">Cambiar</button></div>
+ <div id="papel" tabindex="0"><div id="dentro"></div></div>
+</div>
+<style>
+dialog{background:var(--row);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(560px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#000b}dialog h3{margin:0 0 12px;font-size:22px}
+label{display:block;margin:0 0 10px;color:var(--dim);font-size:15px}
+input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.fin{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.fin .del{margin-right:auto;color:var(--red)}
+#txt textarea{height:46vh;font:15px/1.35 Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#111;border-radius:12px;padding:10px 16px;z-index:60;display:flex;gap:14px;align-items:center;max-width:94vw}#aviso button{background:#111;color:#fff;border:0}
+</style>
+<dialog id="ed"><form method="dialog"><h3 id="edt"></h3>
+ <label>Canción<input id="f-t" required autocomplete="off"></label>
+ <div class="two"><label>Tono<input id="f-k" autocomplete="off"></label>
+ <label>Cantante<input id="f-c" autocomplete="off"></label><label>Puesto en la lista<input id="f-n" type="number" min="1" inputmode="numeric"></label></div>
+ <label>Lista<select id="f-s"><option value="main">Canciones del show</option><option value="extra">Extras</option></select></label>
+ <div class="fin"><button type="button" class="del" id="del">Quitar canción</button><button type="button" id="edx">Cancelar</button><button class="y" id="edok" type="submit">Guardar</button></div></form></dialog>
+<dialog id="txt"><h3>Pegar letra</h3><textarea id="f-x" aria-label="Letra" spellcheck="false"></textarea><div class="fin" style="margin-top:12px"><button id="txx">Cancelar</button><button id="txok" class="y">Guardar</button></div></dialog>
+<dialog id="cambiar"><h3>Cambiar letra</h3><div style="display:grid;gap:10px"><button id="c-pdf" class="y">Elegir PDF o foto</button><button id="c-txt">Pegar o corregir texto</button><button id="c-del" style="color:var(--red)">Quitar esta letra</button><button id="c-x">Cancelar</button></div></dialog>
+<dialog id="dcop"><h3>Copia de seguridad</h3><p id="estado" style="color:var(--dim);margin:0 0 14px"></p><div style="display:grid;gap:10px"><button id="d-carga" class="y">Cargar archivo de canciones</button><button id="d-guarda">Guardar una copia</button><button id="d-x">Cerrar</button></div></dialog>
+<input type="file" id="fcop" accept=".json,application/json" hidden>
+<input type="file" id="file" accept="application/pdf,image/*" multiple hidden>
+<div id="aviso" hidden role="status"></div>
+<script src="lib/Sortable.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), YO=/evelyn/i;
+const H=(tag,o={},...k)=>{const e=document.createElement(tag);for(const a in o)a in e&&a!=='style'?e[a]=o[a]:e.setAttribute(a,o[a]);e.append(...k);return e};
+const ic=d=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',d);s.append(p);return s};
+const GRIP='M4 7h16v2H4zm0 4h16v2H4zm0 4h16v2H4z',DOTS='M5 10a2 2 0 100 4 2 2 0 000-4m7 0a2 2 0 100 4 2 2 0 000-4m7 0a2 2 0 100 4 2 2 0 000-4';
+const LOCAL='local' in document.documentElement.dataset;
+const ok=u=>/^https:\/\//.test(u);
+
+/* copia en el iPad */
+let idb=null;const abrir=new Promise(r=>{try{const q=indexedDB.open('repertorio-evelyn',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(idb=q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const lee=async k=>{await abrir;if(!idb)return;return new Promise(r=>{const q=idb.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
+const pon=async(k,v)=>{await abrir;if(!idb)return false;return new Promise(r=>{try{const t=idb.transaction('k','readwrite');v===undefined?t.objectStore('k').delete(k):t.objectStore('k').put(v,k);t.oncomplete=()=>r(true);t.onerror=t.onabort=()=>r(false)}catch{r(false)}})};
+
+let S=null,L={},db=null,assets=null,fresco=false,pend=false,solo=false,abierta=null,edit=null,blobs={};
+let zoom=1,claro=false;try{zoom=+localStorage['ev-zoom']||1;claro=localStorage['ev-claro']==='1'}catch{}
+const rec=(k,v)=>{try{localStorage['ev-'+k]=v}catch{}};
+
+let tA;function aviso(t,deshacer){const a=$('aviso');a.replaceChildren(t);if(deshacer)a.append(H('button',{onclick(){a.hidden=true;deshacer()}},'Deshacer'));a.hidden=false;clearTimeout(tA);tA=setTimeout(()=>a.hidden=true,deshacer?6000:3500)}
+
+/* guardar la lista: primero en el iPad, luego en la nube */
+let tG,enviando=false,ver=0;
+function guarda(){pend=true;ver++;pon('lista',S);pon('pend',true);clearTimeout(tG);tG=setTimeout(envia,400)}
+async function envia(){if(!db||!fresco||!pend||enviando)return;enviando=true;const v=ver;
+ try{await db.doc('show/lista').set(JSON.parse(JSON.stringify(S)));if(v===ver){pend=false;await pon('pend',false)}}catch(e){console.warn(e);setTimeout(envia,8000)}
+ enviando=false;if(pend&&v!==ver)envia()}
+
+const visibles=s=>S.items.filter(x=>x.s===s&&(!solo||YO.test(x.c)));
+function pinta(){
+ if(!S)return;$('vacio').hidden=true;$('cont').hidden=false;$('tit').textContent=S.titulo||'Repertorio Evelyn';$('nota').textContent=S.nota||'';
+ for(const s of['main','extra']){let n=0;const num=new Map(S.items.filter(x=>x.s===s).map(x=>[x.id,++n]));$(s).replaceChildren(...visibles(s).map(x=>fila(x,num.get(x.id))))}
+}
+function fila(x,n){
+ const m=/^(\S+)\s*(\(.*\))?$/.exec(x.k||'')||[,x.k||'',''];
+ return H('div',{className:'r'+(YO.test(x.c)?' mio':''),'data-id':x.id},
+  H('span',{className:'g','aria-hidden':'true'},ic(GRIP)),H('span',{className:'n'},String(n)),
+  H('div',{className:'t',role:'button',tabIndex:0,onclick:()=>abre(x.id),onkeydown:e=>e.key==='Enter'&&abre(x.id)},x.t,H('small',{},H('b',{},x.c),' · '+x.k)),
+  H('span',{className:'c'},x.c||''),H('span',{className:'k'},m[1],...(m[2]?[H('small',{},m[2].slice(1,-1))]:[])),
+  H('button',{className:'ac'+(L[x.id]?' y':''),onclick:()=>abre(x.id)},L[x.id]?'Letra':'Añadir'),
+  H('button',{className:'e','aria-label':'Editar '+x.t,onclick:()=>edita(x.id)},ic(DOTS)))
+}
+/* arrastrar */
+const copia=()=>JSON.stringify(S.items),vuelve=c=>()=>{S.items=JSON.parse(c);guarda();pinta()};
+for(const s of['main','extra'])new Sortable($(s),{group:'g',animation:150,delay:220,delayOnTouchOnly:true,touchStartThreshold:6,forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,filter:'.ac,.v,.e',preventOnFilter:false,ghostClass:'ghost',scroll:true,scrollSensitivity:110,scrollSpeed:18,bubbleScroll:true,
+ onEnd(ev){if(ev.from===ev.to&&ev.oldIndex===ev.newIndex)return;const id=ev.item.dataset.id,sig=ev.item.nextElementSibling?.dataset.id,prev=ev.item.previousElementSibling?.dataset.id,antes=copia();
+  const x=S.items.splice(S.items.findIndex(i=>i.id===id),1)[0];x.s=ev.to.id;
+  let p=sig?S.items.findIndex(i=>i.id===sig):prev?S.items.findIndex(i=>i.id===prev)+1:S.items.length;S.items.splice(p,0,x);
+  guarda();setTimeout(pinta);aviso(`${x.t}: puesto ${S.items.filter(i=>i.s===x.s).indexOf(x)+1}`,vuelve(antes))}});
+$('todas').onclick=()=>filtro(false);$('mias').onclick=()=>filtro(true);
+function filtro(b){solo=b;$('todas').setAttribute('aria-pressed',!b);$('mias').setAttribute('aria-pressed',b);pinta()}
+
+/* editar */
+function edita(id){if(!S)return;edit=id;const x=S.items.find(i=>i.id===id)||{t:'',p:'',k:'',c:'Evelyn',s:'main',v:[],a:[]};
+ $('edt').textContent=id?'Editar canción':'Añadir canción';$('f-t').value=x.t;$('f-k').value=x.k;$('f-c').value=x.c;$('f-s').value=x.s;
+ const g=S.items.filter(i=>i.s===x.s);$('f-n').value=id?g.indexOf(x)+1:g.length+1;$('del').hidden=!id;$('ed').showModal()}
+$('mas').onclick=()=>edita(null);$('edx').onclick=()=>$('ed').close();
+$('ed').querySelector('form').onsubmit=e=>{e.preventDefault();const antes=copia();let x=S.items.find(i=>i.id===edit);
+ if(x)S.items.splice(S.items.indexOf(x),1);else x={id:'c'+Date.now().toString(36)};
+ Object.assign(x,{t:$('f-t').value.trim(),k:$('f-k').value.trim(),c:$('f-c').value.trim(),s:$('f-s').value});
+ const g=S.items.filter(i=>i.s===x.s),n=Math.max(1,+$('f-n').value||g.length+1),b=g[n-1];S.items.splice(b?S.items.indexOf(b):S.items.length,0,x);
+ guarda();pinta();$('ed').close();aviso('Guardado',vuelve(antes))};
+$('del').onclick=()=>{const antes=copia();S.items=S.items.filter(i=>i.id!==edit);guarda();pinta();$('ed').close();aviso('Canción quitada',vuelve(antes))};
+
+/* letra */
+const ACO=/^[\s|\-–.,:x\d()%*/]*(?:[A-G][#b♯♭]?(?:m|M|maj|min|dim|aug|sus|add|°|ø|\+|\d|[#b]\d|\(|\))*(?:\/[A-G][#b]?)?[\s|\-–.,:x\d()%*/]*)+$/;
+async function foto(id){if(blobs[id])return blobs[id];let b=await lee('b:'+id);if(!b&&!id.startsWith('loc')){try{const r=await fetch('/_blob/'+id);if(!r.ok)throw r.status;b=await r.blob();pon('b:'+id,b)}catch{return'/_blob/'+id}}return b?blobs[id]=URL.createObjectURL(b):''}
+/* estrofas: un hueco cada 4 versos; los apartados que ya vienen separados empiezan cuenta nueva */
+function parte(vs){ /* vs: [{nuevo, sig}] -> índices donde empieza estrofa. Un estribillo repetido reinicia la cuenta */
+ const ini=[],ig=(a,b)=>a&&b&&parecido(a.sig,b.sig);
+ vs.forEach((v,i)=>{const u=ini[ini.length-1];if(!i||v.nuevo||i-u>=4){ini.push(i);return}
+  if(!ig(vs[u],v)&&!ig(v,vs[i+1])&&!ig(vs[i+1],vs[i+2])&&ini.some(k=>i-k>=4&&ig(vs[k],v)&&ig(vs[k+1],vs[i+1])&&ig(vs[k+2],vs[i+2])))ini.push(i)});
+ return ini.filter((k,n)=>k>0&&!(!vs[k].nuevo&&(ini[n+1]??vs.length)-k===1))}
+function parecido(a,b){if(typeof a==='string')return a===b;let y=0,o=0;for(let i=0;i<Math.max(a.length,b.length);i++){const p=a[i]||0,q=b[i]||0;y+=p&q;o+=p|q}return o>12&&y/o>.93}
+function estrofas(ls){const vs=[];let nuevo=false,ini=-1;ls.forEach((r,i)=>{const t=r.trim();if(!t||/^\[.*\]$/.test(t)){nuevo=true;ini=-1;return}if(ACO.test(r)){if(ini<0)ini=i;return}vs.push({y:ini<0?i:ini,nuevo,sig:t.toLowerCase().replace(/[^\p{L}]+/gu,' ')});nuevo=false;ini=-1});
+ const c=new Set(parte(vs).filter(i=>!vs[i].nuevo).map(i=>vs[i].y));return ls.flatMap((r,i)=>c.has(i)?['',r]:[r])}
+function filas(g,W,A){const d=g.getImageData(0,0,W,A).data,F=[],T=(x,y)=>{const i=(y*W+x)*4;return d[i]+d[i+1]+d[i+2]<420};let f=null,hueco=9;
+ for(let y=0;y<A;y++){let n=0,runs=0,en=false;const xs=[];for(let x=0;x<W;x++){const t=T(x,y);if(t){n++;if(!en)runs++;xs.push(x)}en=t}
+  if(n>W*.7){F.push({regla:1,y0:y,y1:y});f=null;continue}
+  if(n<2){hueco++;continue}if(!f||hueco>4){f={y0:y,y1:y,n:0,runs:0,sig:[],x0:W,x1:0};F.push(f)}f.y1=y;f.n+=n;f.runs+=runs;f.x0=Math.min(f.x0,xs[0]);f.x1=Math.max(f.x1,xs[xs.length-1]);hueco=0;for(const x of xs)f.sig[x>>3]=1}
+ for(const f of F)if(!f.regla){f.h=f.y1-f.y0+1;f.g=f.n/f.runs;f.palo=0;for(let y=f.y0;y<=f.y1;y++){let e=0;for(let x=f.x0;x<f.x0+3;x++)if(T(x,y))e=1;f.palo+=e}}
+ return F.filter(f=>f.regla||f.h>6)}
+const cuantil=(a,q)=>[...a].sort((x,y)=>x-y)[Math.floor((a.length-1)*q)];
+/* cada renglón: 'a' acordes (negrita y sin rabitos), 'm' marca ([Verse], compases, tablatura), 'v' verso */
+function tipo(f,H){if(f.palo>=H*.9)return'm';if(f.h>=H*.85&&f.g>=H*.205)return f.g>=H*.2&&f.sig.filter(Boolean).length>45&&f.x0<30?'m':'a';return f.h<=H*.86&&(f.g>=H*.174||f.x1-f.x0<=H*1.5)?'a':'v'}
+/* deja solo los versos de un PDF: quita acordes, tablaturas y marcas, y rehace la hoja con los renglones juntos */
+async function soloVersos(ps){if(ps.some(p=>p.foto))return ps;try{const G=[],Fs=[];for(const p of ps){const b=await createImageBitmap(p.blob),[c,g]=lienzo(p.w,p.h);g.drawImage(b,0,0);G.push(c);Fs.push(filas(g,p.w,p.h))}
+ const C=cortes(Fs),T=Fs.flatMap((F,p)=>F.map(f=>({...f,p}))).filter(f=>!f.regla);if(T.length<8)return ps;const H=cuantil(T.map(f=>f.h),.75);
+ const pr=ps.length&&Fs[0].findIndex(f=>f.regla),vs=[];Fs.forEach((F,p)=>F.forEach((f,i)=>{if(f.regla||(p===0&&pr>=0&&i<pr)||tipo(f,H)!=='v')return;vs.push({f,p})}));if(vs.length<4)return ps;
+ const paso=Math.round(H*1.95),W=ps[0].w,out=[];let ant=null;
+ for(let i=0;i<vs.length;i+=34){const t=vs.slice(i,i+34),[o,g]=lienzo(W,t.length*paso+20),c=[];t.forEach((v,n)=>{const y=10+n*paso;g.drawImage(G[v.p],0,v.f.y0-2,W,v.f.h+4,0,y+Math.max(0,H-v.f.h),W,v.f.h+4);
+   if(ant&&(C[v.p].some(k=>k<=v.f.y0&&(ant.p<v.p||k>ant.f.y0))||(ant.p===v.p&&v.f.y0-ant.f.y1>H*3.4)))c.push(n?y:0);ant=v});
+  out.push({w:W,h:o.height,c,listo:1,blob:await new Promise(q=>o.toBlob(q,'image/png'))})}
+ return out}catch(e){console.warn(e);return ps}}
+function cortes(pags){ /* filas por página -> alturas donde abrir hueco */
+ const T=pags.flatMap((F,p)=>F.map(f=>({...f,p}))),res=pags.map(()=>[]),txt=T.filter(f=>!f.regla);if(txt.length<8)return res;
+ const alto=cuantil(txt.map(f=>f.h),.5),dif=[];txt.forEach((f,i)=>i&&txt[i-1].p===f.p&&dif.push(f.y1-txt[i-1].y1));const paso=cuantil(dif,.5);
+ let ini=0;T.forEach((f,i)=>{if(f.p===0&&(f.regla||f.h>alto*2.2))ini=i+1});
+ if(ini)while(ini<T.length&&T[ini].p===0&&T[ini].y0-T[ini-1].y1<paso)ini++;
+ const C=T.slice(ini).filter(f=>!f.regla);if(C.length<4)return res;
+ const H=cuantil(C.map(f=>f.h),.75),vs=[];let pr=null,nuevo=false,ya=false;
+ C.forEach((f,i)=>{const a=C[i-1],t=tipo(f,H);if(!a||(a.p===f.p&&f.y0-a.y1>paso*1.1)){nuevo=true;pr=null;ya=true}
+  if(t==='m'){if(a&&!ya&&!(a.m)&&!pr)res[f.p].push(a.p===f.p?Math.round((a.y1+f.y0)/2):0);f.m=true;pr=null;nuevo=ya=true;return}if(t==='a'){pr=pr||f;return}
+  vs.push({f:pr||f,nuevo,ya,sig:f.sig});pr=null;nuevo=ya=false});
+ for(const i of parte(vs)){if(vs[i].ya)continue;const f=vs[i].f,a=C[C.indexOf(f)-1];res[f.p].push(a&&a.p===f.p?Math.round((a.y1+f.y0)/2):0)}
+ res.forEach(c=>c.sort((x,y)=>x-y));return res}
+async function separa(id,l){try{const Fs=[];for(const p of l.pages){const i=new Image();i.src=await foto(p.id);await i.decode();const[c,g]=lienzo(p.w,p.h);g.drawImage(i,0,0,p.w,p.h);Fs.push(filas(g,p.w,p.h))}
+  const c=cortes(Fs);if(JSON.stringify(L[id]?.pages?.map(p=>p.id))!==JSON.stringify(l.pages.map(p=>p.id)))return;await ponLetra(id,{...l,cv:3,pages:l.pages.map((p,n)=>({...p,c:p.foto?[]:c[n]}))})}catch(e){console.warn(e)}}
+/* movimiento del texto: 1x pasa la letra entera en unos 3 minutos y medio; cada canción guarda su velocidad */
+let V={},velP=new Set(),ultima=null,anda=false,pos=0,t0=0,suelta=0,dedo=false,tV,puesto=0;
+const vel=id=>V[id]||1;
+function pintaVel(){$('vx').textContent=String(+vel(abierta).toFixed(2)).replace('.',',')+'x'}
+function para_(){anda=false;$('play').textContent='Play';$('play').setAttribute('aria-pressed','false');$('dentro').style.transform=''}
+function paso(t){if(!anda)return;const p=$('papel'),max=p.scrollHeight-p.clientHeight,dt=Math.min(100,t-t0);t0=t;
+ if(!dedo&&t>suelta){pos+=vel(abierta)*max/210*dt/1000;if(pos>=max-1){p.scrollTop=max;para_();return}puesto=Math.floor(pos);p.scrollTop=puesto;$('dentro').style.transform=`translateY(${puesto-pos}px)`}
+ requestAnimationFrame(paso)}
+$('play').onclick=()=>{if(anda){para_();return}const p=$('papel');if(p.scrollTop>=p.scrollHeight-p.clientHeight-2)p.scrollTop=0;pos=puesto=p.scrollTop;anda=true;suelta=0;t0=performance.now();$('play').textContent='Pausa';$('play').setAttribute('aria-pressed','true');requestAnimationFrame(paso)};
+$('papel').addEventListener('touchstart',()=>dedo=true,{passive:true});for(const e of['touchend','touchcancel'])$('papel').addEventListener(e,ev=>{dedo=ev.touches.length>0;suelta=performance.now()+250},{passive:true});
+$('papel').addEventListener('scroll',()=>{if(anda&&Math.abs($('papel').scrollTop-puesto)>2){pos=puesto=$('papel').scrollTop;suelta=performance.now()+250}},{passive:true});
+function cambiaVel(d){const id=abierta;if(!id)return;V[id]=Math.min(5,Math.max(.1,+(vel(id)+d).toFixed(2)));velP.add(id);pintaVel();pon('vel',V);pon('velP',[...velP]);clearTimeout(tV);tV=setTimeout(enviaVel,500)}
+async function enviaVel(){if(!db)return;for(const id of[...velP]){const v=V[id];try{await db.doc('vel/'+id).set({v});if(V[id]===v)velP.delete(id)}catch(e){console.warn(e);clearTimeout(tV);tV=setTimeout(enviaVel,8000);break}}pon('velP',[...velP])}
+for(const[b,d]of[['lento',-.05],['rapido',.05]]){let a,z;const fin=()=>{clearTimeout(a);clearInterval(z)};$(b).addEventListener('pointerdown',()=>{fin();a=setTimeout(()=>z=setInterval(()=>cambiaVel(d),110),450)});for(const e of['pointerup','pointercancel','pointerleave'])$(b).addEventListener(e,fin);$(b).onclick=()=>cambiaVel(d);$(b).oncontextmenu=e=>e.preventDefault()}
+let luz=null;async function despierta(){try{luz=await navigator.wakeLock.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&abierta)despierta()});
+let turno=0;
+async function abre(id){const x=S.items.find(i=>i.id===id);if(!x)return;const t=++turno;abierta=id;$('hoja').hidden=false;$('hoja').classList.toggle('claro',claro);despierta();
+ $('hq').replaceChildren(x.t,H('small',{},[x.k,x.c].filter(Boolean).join(' · ')));
+ const i=S.items.indexOf(x);$('ant').disabled=!i;$('sig').disabled=i===S.items.length-1;
+ const l=L[id],P=$('dentro');if(id!==ultima||!l){para_();$('papel').scrollTop=0}ultima=id;$('mov').hidden=!l;pintaVel();
+ if(!l){P.replaceChildren(H('div',{id:'falta'},H('p',{},'Esta canción todavía no tiene la letra guardada.'),H('button',{className:'y',onclick:eligePDF},'Elegir PDF o foto'),H('button',{onclick:pega},'Pegar texto')));return}
+ if(l.type==='text'){const pre=H('pre');for(const r of estrofas(l.text.split('\n')).filter(r=>!r.trim()||!ACO.test(r)&&!/^\s*\[.*\]\s*$/.test(r)).filter((r,i,z)=>r.trim()||z[i-1]?.trim()))pre.append(r.trim()&&ACO.test(r)?H('b',{},r):r,'\n');P.replaceChildren(pre)}
+ else{const im=[];P.replaceChildren(...l.pages.flatMap((p,n)=>{im[n]=[];const c=p.c||[],q=p.foto?0:7,b=[n?q:0,...c.filter(y=>y>0),p.h-(n<l.pages.length-1?q:0)];return b.slice(1).map((y,i)=>{const g=H('img',{alt:i?'':x.t+', página '+(n+1)});im[n].push(g);const h=H('div',{className:'h'+(i||c[0]===0?' s':'')},g);h.m=[p.w,p.h,b[i],y];return h})}));
+  l.pages.forEach(async(p,n)=>{const u=await foto(p.id);if(t===turno)im[n].forEach(g=>g.src=u)});if(l.cv!==3&&!l.pages.every(p=>p.foto))separa(id,l)}
+ tam()}
+function tam(){$('papel').style.setProperty('--fs',20*zoom+'px');const an=$('papel').clientWidth-24;$('papel').style.setProperty('--sep',44*zoom+'px');for(const h of $('papel').querySelectorAll('.h')){const w=Math.min(an,1000)*zoom,[W,A,y0,y1]=h.m,k=w/W,g=h.firstChild;h.style.width=w+'px';h.style.height=(y1-y0)*k+'px';g.style.width=w+'px';g.style.height=A*k+'px';g.style.marginTop=-y0*k+'px'}}
+addEventListener('resize',tam);
+const zz=d=>{zoom=Math.min(2.5,Math.max(.5,+(zoom+d).toFixed(2)));rec('zoom',zoom);tam()};$('men').onclick=()=>zz(-.1);$('may').onclick=()=>zz(.1);
+$('inv').onclick=()=>{claro=!claro;rec('claro',claro?'1':'0');$('hoja').classList.toggle('claro',claro)};
+function cierra(){para_();ultima=null;turno++;const id=abierta;abierta=null;$('hoja').hidden=true;luz?.release?.().catch(()=>{});luz=null;document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({block:'nearest'})}
+$('volver').onclick=cierra;const salta=d=>{const n=S.items[S.items.findIndex(i=>i.id===abierta)+d];if(n)abre(n.id)};$('ant').onclick=()=>salta(-1);$('sig').onclick=()=>salta(1);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&abierta&&!document.querySelector('dialog[open]'))cierra()});
+$('cam').onclick=()=>$('cambiar').showModal();$('c-x').onclick=()=>$('cambiar').close();
+$('c-pdf').onclick=()=>{$('cambiar').close();eligePDF()};$('c-txt').onclick=()=>{$('cambiar').close();pega()};
+$('c-del').onclick=()=>{$('cambiar').close();const id=abierta,v=L[id];ponLetra(id,null);aviso('Letra quitada',()=>ponLetra(id,v))};
+let para=null;function pega(){para=abierta;$('f-x').value=L[para]?.text||'';$('txt').showModal()}
+$('txx').onclick=()=>$('txt').close();$('txok').onclick=()=>{const t=$('f-x').value.replace(/\r/g,'').replace(/\s+$/,'');if(!t)return;ponLetra(para,{type:'text',text:t});$('txt').close();aviso('Letra guardada')};
+async function ponLetra(id,l){l?L[id]=l:delete L[id];pon('letras',L);pinta();if(abierta===id)abre(id);
+ if(LOCAL)return;
+ if(!db){sucias.add(id);pon('sucias',[...sucias]);return}
+ try{l?await db.doc('letras/'+id).set(l):await db.doc('letras/'+id).delete();sucias.delete(id)}catch(e){console.warn(e);sucias.add(id)}pon('sucias',[...sucias])}
+let sucias=new Set();
+
+/* PDF o foto: recorta márgenes para que se lea grande */
+function eligePDF(){para=abierta;$('file').value='';$('file').click()}
+let pdfl;const pdfjs=()=>pdfl||=new Promise((r,j)=>{const s=H('script',{src:'lib/pdf.min.js'});s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';r(pdfjsLib)};s.onerror=()=>{pdfl=null;j(Error('sin lector'))};document.head.append(s)});
+const lienzo=(w,h)=>{const c=H('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,w,h);return[c,g]};
+function mide(c,g){let U=540;const W=c.width,A=c.height,d=g.getImageData(0,0,W,A).data,T=(x,y)=>{const i=(y*W+x)*4;return d[i]+d[i+1]+d[i+2]<U},hay=(x0,x1,y0,y1)=>{for(let y=y0|0;y<(y1|0);y++)for(let x=x0|0;x<(x1|0);x++)if(T(x,y))return true;return false};
+ const pie=!hay(0,W*.8,A*.945,A),logo=!hay(W*.85,W*.9,0,A*.05)&&hay(W*.9,W,0,A*.09),fin=pie?A*.945|0:A;if(logo){g.fillStyle='#fff';g.fillRect(W*.9|0,0,W,A*.09|0)}let l=W,r=0,t=A,b=0;
+ for(let y=0;y<fin;y++){let n=0,a=W,z=0;const lim=logo&&y<A*.09?W*.9|0:W;for(let x=0;x<lim;x++)if(T(x,y)){n++;if(x<a)a=x;z=x}if(!n)continue;t=Math.min(t,y);b=y;if(n<W*.7){U=330;let i=a,j=z;while(i<z&&!T(i,y))i++;while(j>i&&!T(j,y))j--;U=540;if(j>i){l=Math.min(l,i);r=Math.max(r,j)}}}
+ return{l,r,t,b}}
+async function procesa(files){const cs=[];for(const f of files){
+  if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const doc=await(await pdfjs()).getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),v=p.getViewport({scale:1600/p.getViewport({scale:1}).width}),[c,g]=lienzo(Math.round(v.width),Math.round(v.height));await p.render({canvasContext:g,viewport:v}).promise;cs.push([c,g,1])}}
+  else{const im=await createImageBitmap(f),k=Math.min(1,1600/im.width),[c,g]=lienzo(Math.round(im.width*k),Math.round(im.height*k));g.drawImage(im,0,0,c.width,c.height);cs.push([c,g,0])}}
+ const m=cs.map(([c,g,p])=>p?mide(c,g):{l:0,r:c.width,t:0,b:c.height}),u=m.map((x,i)=>i).filter(i=>m[i].r>m[i].l);
+ const pd=u.filter(i=>cs[i][2]),L0=Math.min(...pd.map(i=>m[i].l)),R0=Math.max(...pd.map(i=>m[i].r)),out=[];
+ for(const i of u){const c=cs[i][0],e=cs[i][2]?14:0,l=Math.max(0,(e?L0:0)-e),r=Math.min(c.width,(e?R0:c.width)+e),t=Math.max(0,m[i].t-e),b=Math.min(c.height,m[i].b+e),[o,g]=lienzo(r-l,b-t);g.drawImage(c,-l,-t);out.push({foto:!cs[i][2],w:o.width,h:o.height,blob:await new Promise(q=>o.toBlob(q,'image/jpeg',.82))})}
+ return out}
+$('file').onchange=async e=>{const id=para,fs=[...e.target.files];if(!fs.length)return;aviso('Preparando la letra…');
+ try{let ps=await procesa(fs);if(!ps.length)throw Error('vacío');ps=await soloVersos(ps);const pages=[];let nube=!!(db&&assets);
+  for(const p of ps){let k='loc-'+Date.now().toString(36)+pages.length;if(nube)try{k=(await assets.upload(p.blob)).id}catch(er){console.warn(er);nube=false}
+   if(!await pon('b:'+k,p.blob)&&k.startsWith('loc'))blobs[k]=URL.createObjectURL(p.blob);pages.push({id:k,w:p.w,h:p.h,...(p.foto?{foto:true,c:[]}:p.listo?{c:p.c}:{})})}
+  await ponLetra(id,{type:'img',pages,...(ps[0].listo?{cv:3}:{})});aviso(nube||LOCAL?'Letra guardada':'Letra guardada solo en este aparato')}
+ catch(er){console.warn(er);aviso('No he podido abrir ese archivo. Prueba con otro PDF o pega el texto.')}};
+
+/* versión sin internet: todo vive en el iPad y se carga o se guarda con un archivo */
+const aBlob=u=>{const[c,b]=u.split(','),x=atob(b),n=new Uint8Array(x.length);for(let i=0;i<n.length;i++)n[i]=x.charCodeAt(i);return new Blob([n],{type:/data:(.*?);/.exec(c)[1]})};
+const aTexto=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+async function carga(f){aviso('Cargando canciones…');try{const d=JSON.parse(await f.text());if(d.app!=='repertorio-evelyn'||!d.lista?.items)throw Error('otro archivo');
+  for(const[id,u]of Object.entries(d.blobs||{}))if(!await pon('b:'+id,aBlob(u)))throw Error('sin sitio');
+  if(!S)S=d.lista;else{const hay=new Set(S.items.map(x=>x.id));S.items.push(...d.lista.items.filter(x=>!hay.has(x.id)))}
+  L={...L,...d.letras};V={...d.vel,...V};if(!(await pon('lista',S)&&await pon('letras',L)&&await pon('vel',V)))throw Error('sin sitio');
+  navigator.storage?.persist?.().catch(()=>{});$('dcop').close();pinta();aviso(`Listo: ${S.items.length} canciones y ${Object.keys(L).length} letras en este iPad`)}
+ catch(e){console.warn(e);aviso(e.message==='sin sitio'?'No hay sitio en el iPad para guardarlo.':'Ese archivo no es del repertorio de Evelyn.')}}
+async function guardaCopia(){if(!S)return;const blobs={};for(const l of Object.values(L))for(const p of l.pages||[]){const b=await lee('b:'+p.id);if(b)blobs[p.id]=await aTexto(b)}
+ const f=new File([JSON.stringify({app:'repertorio-evelyn',v:1,lista:S,letras:L,vel:V,blobs})],'Repertorio-Evelyn-copia.json',{type:'application/json'});
+ if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ const a=H('a',{href:URL.createObjectURL(f),download:f.name});document.body.append(a);a.click();a.remove()}
+function local(){$('copia').hidden=false;$('copia').onclick=()=>$('dcop').showModal();$('d-x').onclick=()=>$('dcop').close();$('d-carga').onclick=()=>{$('fcop').value='';$('fcop').click()};$('d-guarda').onclick=guardaCopia;$('fcop').onchange=e=>e.target.files[0]&&carga(e.target.files[0]);
+ if(!S)$('vacio').replaceChildren(H('p',{},'Todavía no hay canciones en este iPad.'),H('button',{className:'y',onclick:()=>$('d-carga').click()},'Cargar archivo de canciones'));
+ const pone=t=>$('estado').textContent=t;pone('Preparando la app para abrir sin internet…');
+ if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(e=>{console.warn(e);if(!navigator.serviceWorker.controller)pone('Aún no está lista sin internet. Ábrela otra vez con conexión.')});navigator.serviceWorker.ready.then(()=>pone('La app ya abre sin internet.'))}else pone('Este navegador no puede abrirla sin internet.')}
+
+/* arranque */
+(async()=>{
+ const[a,b,c,d,e,f]=await Promise.all(['lista','letras','pend','sucias','vel','velP'].map(lee));if(e)V={...e,...V};for(const i of f||[])velP.add(i);if(b)L=b;pend=!!c;sucias=new Set(d||[]);if(a&&!S){S=a;pinta()}
+ if(LOCAL){local();return}
+ const reloj=setTimeout(()=>{if(!S)$('vacio').textContent='No llega el repertorio. Comprueba que hay internet y vuelve a abrir la app.'},12000);
+ let lh;window.claude?.hot?.snapshot?.(()=>({abierta}));window.claude?.hot?.ready?.(h=>{lh=h?.abierta;if(S&&lh)abre(lh)});
+ if(!window.claude?.use)return;
+ claude.use('assets').then(x=>assets=x);db=await claude.use('db');if(!db)return;
+ db.doc('show/lista').onSnapshot(s=>{if(s.metadata?.fromCache)return;fresco=true;if(pend&&S){envia();return}if(!s.exists)return;clearTimeout(tG);clearTimeout(reloj);const n=JSON.parse(JSON.stringify(s.data()));if(document.querySelector('.sortable-fallback'))return;S=n;pon('lista',S);pinta();if(lh&&!abierta){abre(lh);lh=null}},e=>console.warn(e));
+ db.collection('vel').onSnapshot(s=>{if(s.metadata?.fromCache)return;const n={};for(const x of s.docs){const v=+x.data().v;if(v>0)n[x.id]=v}for(const id of velP)n[id]=V[id];V=n;pon('vel',V);if(abierta)pintaVel()},e=>console.warn(e));if(velP.size)enviaVel();
+ db.collection('letras').onSnapshot(s=>{if(s.metadata?.fromCache)return;const n={};for(const x of s.docs)n[x.id]=JSON.parse(JSON.stringify(x.data()));for(const id of sucias){const l=L[id];if(l)n[id]=l;else delete n[id]}
+  const act=abierta&&JSON.stringify(L[abierta])!==JSON.stringify(n[abierta]);L=n;pon('letras',L);pinta();if(act)abre(abierta);
+  for(const id of[...sucias])ponLetra(id,L[id]||null);
+  (async()=>{for(const l of Object.values(n))for(const p of l.pages||[])await foto(p.id)})()},e=>console.warn(e));
+})();
+}
+</script></body></html>
